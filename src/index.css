@@ -1,14 +1,39 @@
+/* VSCode の Light Modern / Dark Modern を参考にした配色 */
 :root {
-  --bg: #1e1e1e;
-  --panel: #252526;
-  --border: #3c3c3c;
-  --text: #cccccc;
-  --accent: #3794ff;
+  color-scheme: light dark;
 
-  font: 13px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
-  color-scheme: dark;
-  color: var(--text);
-  background: var(--bg);
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+
+  --activity-bg: light-dark(#f8f8f8, #181818);
+  --activity-fg: light-dark(#1f1f1f, #d7d7d7);
+  --activity-fg-muted: light-dark(#616161, #868686);
+  --sidebar-bg: light-dark(#f8f8f8, #181818);
+  --editor-bg: light-dark(#ffffff, #1f1f1f);
+  --canvas-bg: light-dark(#eeeeee, #161616);
+  --tab-bg: light-dark(#f8f8f8, #181818);
+  --tab-active-bg: light-dark(#ffffff, #1f1f1f);
+  --border: light-dark(#e5e5e5, #2b2b2b);
+  --fg: light-dark(#3b3b3b, #cccccc);
+  --fg-muted: light-dark(#767676, #9d9d9d);
+  --hover-bg: light-dark(#e8e8e8, #2a2d2e);
+  --active-row-bg: light-dark(#e4e6f1, #37373d);
+  --accent: light-dark(#005fb8, #0078d4);
+  --focus: light-dark(#005fb8, #0078d4);
+  --popover-bg: light-dark(#ffffff, #202020);
+  --shadow: light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.36));
+  --checker-a: light-dark(#ffffff, #3a3a3a);
+  --checker-b: light-dark(#d9d9d9, #2c2c2c);
+  --grid-line: light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.1));
+
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  color: var(--fg);
+  background: var(--editor-bg);
+  accent-color: var(--accent);
 }
 
 * {
@@ -20,4 +45,19 @@ body,
 #root {
   height: 100%;
   margin: 0;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 1px solid var(--focus);
+  outline-offset: -1px;
 }
