@@ -1,0 +1,39 @@
+.app {
+  display: grid;
+  grid-template-columns: 240px 1fr 220px;
+  height: 100%;
+}
+
+.sidebar,
+.inspector {
+  background: var(--panel);
+  border-inline: 1px solid var(--border);
+}
+
+.panel-title {
+  padding: 8px 12px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+}
+
+.editor {
+  display: grid;
+  grid-template-rows: 35px 1fr;
+  min-width: 0;
+}
+
+.tabs {
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.canvas-area {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.placeholder {
+  opacity: 0.5;
+}
