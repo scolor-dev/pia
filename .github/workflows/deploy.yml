@@ -18,7 +18,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # このリポジトリは SHA-256 形式のため、actions/checkout（SHA-1 前提）は使えない。
+      # git clone はリモートのハッシュ形式を自動で判別するので、直接 clone する。
+      - name: Checkout (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git version
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $auth" \
+            clone --depth 1 --branch "$GITHUB_REF_NAME" \
+            "https://github.com/$GITHUB_REPOSITORY.git" .
+          echo "object format: $(git rev-parse --show-object-format)"
+          echo "HEAD: $(git rev-parse HEAD) (event: $GITHUB_SHA)"
       - uses: actions/setup-node@v4
         with:
           node-version: 24
